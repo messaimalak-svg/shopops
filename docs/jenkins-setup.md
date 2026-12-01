@@ -99,3 +99,5 @@ Jenkins, Java, Docker, Git, Trivy et AWS CLI sont installés.
 La configuration du pipeline CI/CD et son exécution restent à finaliser et à tester.
 <img width="1917" height="1021" alt="image" src="https://github.com/user-attachments/assets/dfa5fcaf-ebd4-4cae-a9cd-1763e9dab512" />
 <img width="1915" height="1056" alt="image" src="https://github.com/user-attachments/assets/41db0760-aed7-4ed5-b99b-109e63351857" />
+<img width="1790" height="922" alt="image" src="https://github.com/user-attachments/assets/46b0a2a8-4574-457b-9000-37435fda0448" />
+
