@@ -49,7 +49,7 @@ pipeline {
         stage('Security Scan - Trivy') {
             steps {
                 sh '''
-                    trivy image \
+                    TMPDIR=/var/lib/jenkins/tmp trivy image \
                     --severity HIGH,CRITICAL \
                     --exit-code 1 \
                     "$IMAGE_URI"
