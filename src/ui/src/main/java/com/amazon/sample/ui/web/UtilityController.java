@@ -102,7 +102,9 @@ public class UtilityController {
   public ResponseEntity<Map<String, List<String>>> statusHeaders(
     @RequestHeader HttpHeaders headers
   ) {
-    return ResponseEntity.ok().body(headers);
+    java.util.Map<String, List<String>> headerMap = new java.util.LinkedHashMap<>();
+    headers.forEach((name, values) -> headerMap.put(name, new java.util.ArrayList<>(values)));
+    return ResponseEntity.ok().body(headerMap);
   }
 
   @GetMapping("/panic")
