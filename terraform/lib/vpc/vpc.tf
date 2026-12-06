@@ -1,7 +1,13 @@
 locals {
-  private_subnets = [for k, v in local.azs : cidrsubnet(var.vpc_cidr, 8, k + 10)]
-  public_subnets  = [for k, v in local.azs : cidrsubnet(var.vpc_cidr, 8, k)]
-  azs             = slice(data.aws_availability_zones.available.names, 0, 3)
+  private_subnets = [
+    for k, az in local.azs : cidrsubnet(var.vpc_cidr, 8, k + 10)
+  ]
+
+  public_subnets = [
+    for k, az in local.azs : cidrsubnet(var.vpc_cidr, 8, k)
+  ]
+
+  azs = slice(data.aws_availability_zones.available.names, 0, 2)
 }
 
 data "aws_availability_zones" "available" {
@@ -19,12 +25,14 @@ module "vpc" {
   public_subnets  = local.public_subnets
   private_subnets = local.private_subnets
 
-  enable_nat_gateway   = true
-  create_igw           = true
-  enable_dns_hostnames = true
-  single_nat_gateway   = true
+  enable_nat_gateway = false
+  create_igw         = true
 
-  # Manage so we can name
+  enable_dns_hostnames = true
+  enable_dns_support   = true
+
+  map_public_ip_on_launch = true
+
   manage_default_network_acl    = true
   default_network_acl_tags      = { Name = "${var.environment_name}-default" }
   manage_default_route_table    = true

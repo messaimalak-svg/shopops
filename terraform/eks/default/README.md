@@ -76,3 +76,22 @@ This section documents the variables and outputs of the Terraform configuration.
 | Name                | Description                                            |
 | ------------------- | ------------------------------------------------------ |
 | `configure_kubectl` | AWS CLI command to configure `kubectl` for EKS cluster |
+
+## AWS Learner Lab - Limitation S3 Incident Reports
+
+The Incident Reports S3 bucket already exists in the AWS account.
+
+Terraform manages the following bucket configurations:
+- Public access block
+- Server-side encryption (AES256)
+- Versioning
+
+The bucket itself is declared in the Terraform configuration but is not yet tracked in the Terraform state.
+
+An import attempt was blocked by an explicit AWS Organizations Service Control Policy (SCP) deny on:
+
+`s3:GetBucketObjectLockConfiguration`
+
+The restriction is imposed by the AWS Learner Lab environment and cannot be resolved through Terraform configuration changes.
+
+The bucket import therefore remains pending. Do not apply a plan that proposes creating this existing bucket until the state discrepancy has been resolved.

@@ -38,6 +38,7 @@ module "dependencies" {
   catalog_security_group_id  = local.security_groups_active ? aws_security_group.catalog.id : module.retail_app_eks.node_security_group_id
   orders_security_group_id   = local.security_groups_active ? aws_security_group.orders.id : module.retail_app_eks.node_security_group_id
   checkout_security_group_id = local.security_groups_active ? aws_security_group.checkout.id : module.retail_app_eks.node_security_group_id
+  enable_managed_services    = false
 }
 
 module "retail_app_eks" {
@@ -54,7 +55,7 @@ module "retail_app_eks" {
   cluster_version       = "1.33"
   vpc_id                = module.vpc.inner.vpc_id
   vpc_cidr              = module.vpc.inner.vpc_cidr_block
-  subnet_ids            = module.vpc.inner.private_subnets
+  subnet_ids            = module.vpc.inner.public_subnets
   opentelemetry_enabled = var.opentelemetry_enabled
   tags                  = module.tags.result
 

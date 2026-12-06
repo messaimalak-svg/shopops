@@ -1,3 +1,20 @@
+
+resource "kubernetes_namespace_v1" "retail" {
+  depends_on = [
+    data.kubernetes_nodes.vpc_ready_nodes
+  ]
+
+  metadata {
+    name   = "retail"
+    labels = var.istio_enabled ? local.istio_labels : {}
+  }
+}
+
+resource "random_password" "catalog_db" {
+  length  = 24
+  special = false
+}
+
 locals {
   istio_labels = {
     istio-injection = "enabled"
@@ -38,13 +55,13 @@ module "container_images" {
 
 resource "null_resource" "cluster_blocker" {
   triggers = {
-    "blocker" = module.retail_app_eks.cluster_blocker_id
+    blocker = module.retail_app_eks.cluster_blocker_id
   }
 }
 
 resource "null_resource" "addons_blocker" {
   triggers = {
-    "blocker" = module.retail_app_eks.addons_blocker_id
+    blocker = module.retail_app_eks.addons_blocker_id
   }
 }
 
@@ -57,7 +74,6 @@ resource "time_sleep" "workloads" {
   ]
 }
 
-# Wait for VPC Resource Controller to attach trunk ENIs to nodes
 data "kubernetes_nodes" "vpc_ready_nodes" {
   depends_on = [time_sleep.workloads]
 
@@ -68,151 +84,68 @@ data "kubernetes_nodes" "vpc_ready_nodes" {
   }
 }
 
-resource "kubernetes_namespace_v1" "catalog" {
-  depends_on = [
-    data.kubernetes_nodes.vpc_ready_nodes
-  ]
-
-  metadata {
-    name = "catalog"
-
-    labels = var.istio_enabled ? local.istio_labels : {}
-  }
-}
-
 resource "helm_release" "catalog" {
-  name  = "catalog"
-  chart = "../../../src/catalog/chart"
-
-  namespace = kubernetes_namespace_v1.catalog.metadata[0].name
+  name      = "catalog"
+  chart     = "../../../src/catalog/chart"
+  namespace = kubernetes_namespace_v1.retail.metadata[0].name
 
   values = [
     templatefile("${path.module}/values/catalog.yaml", {
       image_repository              = module.container_images.result.catalog.repository
       image_tag                     = module.container_images.result.catalog.tag
       opentelemetry_enabled         = var.opentelemetry_enabled
-      opentelemetry_instrumentation = local.opentelemetry_instrumentation
-      database_endpoint             = "${module.dependencies.catalog_db_endpoint}:${module.dependencies.catalog_db_port}"
-      database_username             = module.dependencies.catalog_db_master_username
-      database_password             = module.dependencies.catalog_db_master_password
-      security_group_id             = aws_security_group.catalog.id
-      search_enabled                = true
-      search_provider               = "aws"
-      opensearch_endpoint           = "https://${module.dependencies.catalog_opensearch_endpoint}"
-      opensearch_username           = module.dependencies.catalog_opensearch_master_username
-      opensearch_password           = module.dependencies.catalog_opensearch_master_password
+      opentelemetry_instrumentation = ""
+      database_password             = random_password.catalog_db.result
     })
   ]
 }
 
-resource "kubernetes_namespace_v1" "carts" {
-  depends_on = [
-    data.kubernetes_nodes.vpc_ready_nodes
-  ]
-
-  metadata {
-    name = "carts"
-
-    labels = var.istio_enabled ? local.istio_labels : {}
-  }
-}
-
 resource "helm_release" "carts" {
-  name  = "carts"
-  chart = "../../../src/cart/chart"
-
-  namespace = kubernetes_namespace_v1.carts.metadata[0].name
+  name      = "carts"
+  chart     = "../../../src/cart/chart"
+  namespace = kubernetes_namespace_v1.retail.metadata[0].name
 
   values = [
     templatefile("${path.module}/values/carts.yaml", {
       image_repository              = module.container_images.result.cart.repository
       image_tag                     = module.container_images.result.cart.tag
       opentelemetry_enabled         = var.opentelemetry_enabled
-      opentelemetry_instrumentation = local.opentelemetry_instrumentation
-      role_arn                      = module.iam_assumable_role_carts.iam_role_arn
+      opentelemetry_instrumentation = ""
       table_name                    = module.dependencies.carts_dynamodb_table_name
     })
   ]
 }
 
-resource "kubernetes_namespace_v1" "checkout" {
-  depends_on = [
-    data.kubernetes_nodes.vpc_ready_nodes
-  ]
-
-  metadata {
-    name = "checkout"
-
-    labels = var.istio_enabled ? local.istio_labels : {}
-  }
-}
-
 resource "helm_release" "checkout" {
-  name  = "checkout"
-  chart = "../../../src/checkout/chart"
-
-  namespace = kubernetes_namespace_v1.checkout.metadata[0].name
+  name      = "checkout"
+  chart     = "../../../src/checkout/chart"
+  namespace = kubernetes_namespace_v1.retail.metadata[0].name
 
   values = [
     templatefile("${path.module}/values/checkout.yaml", {
       image_repository              = module.container_images.result.checkout.repository
       image_tag                     = module.container_images.result.checkout.tag
       opentelemetry_enabled         = var.opentelemetry_enabled
-      opentelemetry_instrumentation = local.opentelemetry_instrumentation
-      redis_address                 = module.dependencies.checkout_elasticache_primary_endpoint
-      redis_port                    = module.dependencies.checkout_elasticache_port
-      security_group_id             = aws_security_group.checkout.id
+      opentelemetry_instrumentation = ""
+      redis_address                 = "checkout-redis.checkout.svc.cluster.local"
+      redis_port                    = 6379
     })
   ]
 }
 
-resource "kubernetes_namespace_v1" "orders" {
-  depends_on = [
-    data.kubernetes_nodes.vpc_ready_nodes
-  ]
-
-  metadata {
-    name = "orders"
-
-    labels = var.istio_enabled ? local.istio_labels : {}
-  }
-}
-
 resource "helm_release" "orders" {
-  name  = "orders"
-  chart = "../../../src/orders/chart"
-
-  namespace = kubernetes_namespace_v1.orders.metadata[0].name
+  name      = "orders"
+  chart     = "../../../src/orders/chart"
+  namespace = kubernetes_namespace_v1.retail.metadata[0].name
 
   values = [
     templatefile("${path.module}/values/orders.yaml", {
       image_repository              = module.container_images.result.orders.repository
       image_tag                     = module.container_images.result.orders.tag
       opentelemetry_enabled         = var.opentelemetry_enabled
-      opentelemetry_instrumentation = local.opentelemetry_instrumentation
-      database_endpoint_host        = module.dependencies.orders_db_endpoint
-      database_endpoint_port        = module.dependencies.orders_db_port
-      database_name                 = module.dependencies.orders_db_database_name
-      database_username             = module.dependencies.orders_db_master_username
-      database_password             = module.dependencies.orders_db_master_password
-      rabbitmq_endpoint             = module.dependencies.mq_broker_endpoint
-      rabbitmq_username             = module.dependencies.mq_user
-      rabbitmq_password             = module.dependencies.mq_password
-      security_group_id             = aws_security_group.orders.id
+      opentelemetry_instrumentation = ""
     })
   ]
-}
-
-resource "kubernetes_namespace_v1" "ui" {
-  depends_on = [
-    data.kubernetes_nodes.vpc_ready_nodes
-  ]
-
-  metadata {
-    name = "ui"
-
-    labels = var.istio_enabled ? local.istio_labels : {}
-  }
 }
 
 resource "helm_release" "ui" {
@@ -223,19 +156,18 @@ resource "helm_release" "ui" {
     helm_release.orders
   ]
 
-  name  = "ui"
-  chart = "../../../src/ui/chart"
-
-  namespace = kubernetes_namespace_v1.ui.metadata[0].name
+  name      = "ui"
+  chart     = "../../../src/ui/chart"
+  namespace = kubernetes_namespace_v1.retail.metadata[0].name
 
   values = [
     templatefile("${path.module}/values/ui.yaml", {
       image_repository              = module.container_images.result.ui.repository
       image_tag                     = module.container_images.result.ui.tag
       opentelemetry_enabled         = var.opentelemetry_enabled
-      opentelemetry_instrumentation = local.opentelemetry_instrumentation
+      opentelemetry_instrumentation = ""
       istio_enabled                 = var.istio_enabled
-      search_enabled                = true
+      search_enabled                = false
     })
   ]
 }
@@ -260,13 +192,27 @@ resource "null_resource" "restart_pods" {
   }
 
   provisioner "local-exec" {
-    interpreter = ["/bin/bash", "-c"]
+    interpreter = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command"]
+
     environment = {
-      KUBECONFIG = base64encode(local.kubeconfig)
+      KUBECONFIG = local.kubeconfig
     }
 
     command = <<-EOT
-      kubectl delete pod -A -l app.kubernetes.io/owner=retail-store-sample --kubeconfig <(echo $KUBECONFIG | base64 -d)
+      $kubeconfigPath = Join-Path $env:TEMP "shopops-kubeconfig.yaml"
+
+      try {
+        $env:KUBECONFIG | Out-File -FilePath $kubeconfigPath -Encoding ascii
+
+        kubectl delete pod -A -l app.kubernetes.io/owner=retail-store-sample --kubeconfig $kubeconfigPath
+
+        if ($LASTEXITCODE -ne 0) {
+          throw "kubectl delete pod failed with exit code $LASTEXITCODE"
+        }
+      }
+      finally {
+        Remove-Item -Path $kubeconfigPath -Force -ErrorAction SilentlyContinue
+      }
     EOT
   }
 }

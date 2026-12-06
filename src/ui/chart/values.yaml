@@ -1,25 +1,20 @@
+
 # Default values for ui.
-# This is a YAML-formatted file.
-# Declare variables to be passed into your templates.
 
 replicaCount: 1
 
 image:
   repository: public.ecr.aws/aws-containers/retail-store-sample-ui
   pullPolicy: IfNotPresent
-  tag: 
+  tag: ""
 
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
 
 serviceAccount:
-  # Specifies whether a service account should be created
   create: true
-  # Annotations to add to the service account
   annotations: {}
-  # The name of the service account to use.
-  # If not set and create is true, a name is generated using the fullname template
   name: ""
 
 podAnnotations: {}
@@ -38,11 +33,8 @@ securityContext:
   runAsUser: 1000
 
 service:
-  type: ClusterIP
+  type: LoadBalancer
   port: 80
-  # annotations: {}
-  # loadBalancerClass: ""
-  # nodePort: 30000
 
 resources:
   limits:
@@ -52,9 +44,9 @@ resources:
     memory: 512Mi
 
 autoscaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 10
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
   targetCPUUtilizationPercentage: 50
 
 nodeSelector: {}
@@ -74,61 +66,29 @@ metrics:
 
 configMap:
   create: true
-  name: # if blank this will be generated
+  name: ""
 
 app:
   theme: default
   endpoints: {}
-    #catalog: http://catalog:80
-    #carts: http://carts:80
-    #orders: http://orders:80
-    #checkout: http://checkout:80
-    #recommendations: http://recommendations:80
   search:
     enabled: false
   chat:
     enabled: false
     provider: ""
     model: ""
-    # temperature: 0.7
-    # maxTokens: 300
-    # prompt: |
-    #   This will override the default system prompt
     bedrock:
       region: ""
     openai:
       baseUrl: ""
-      # apiKey: ""
 
-## Ingress for load balancer
 ingress:
   enabled: false
-  # className: ""
   annotations: {}
-  #   alb.ingress.kubernetes.io/scheme: internet-facing
-  #   alb.ingress.kubernetes.io/target-type: ip
-  #   alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/liveness
   tls: []
-  #  - secretName: chart-example-tls
-  #    hosts:
-  #      - chart-example.local
   hosts: []
-  #  - "chart-example.local"
 
 ingresses: []
-  # - name: default
-  #   className: ""
-  #   hosts: []
-  #   annotations: {}
-  #   tls: []
-
-ingresses:
-  []
-  # - name: default
-  #   className: ""
-  #   hosts: []
-  #   annotations: {}
-  #   tls: []
 
 istio:
   enabled: false

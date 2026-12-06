@@ -39,3 +39,9 @@ variable "allowed_security_group_ids" {
   default     = []
   description = "List of additional allowed security group IDs"
 }
+
+variable "enable_managed_services" {
+  description = "Whether to create managed databases, cache, messaging and search services"
+  type        = bool
+  default     = true
+}

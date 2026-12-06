@@ -1,0 +1,2047 @@
+﻿random_password.catalog_db: Refreshing state... [id=none]
+module.dependencies.data.aws_region.current: Reading...
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_caller_identity.current[0]: Reading...
+module.retail_app_eks.module.iam_assumable_role_adot_amp.data.aws_caller_identity.current: Reading...
+module.retail_app_eks.module.eks_cluster.data.aws_partition.current: Reading...
+module.monitoring.aws_sns_topic.incidents: Refreshing state... [id=arn:aws:sns:us-east-1:877534380276:shopops-incidents-alerts]
+module.monitoring.aws_cloudwatch_log_group.lambda: Refreshing state... [id=/aws/lambda/shopops-incident-handler]
+module.retail_app_eks.module.iam_assumable_role_adot_amp.data.aws_partition.current: Reading...
+module.vpc.module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-01cc1d2aa04fcc5b9]
+module.dependencies.aws_dynamodb_table.incidents: Refreshing state... [id=shopops-incidents]
+module.dependencies.module.dynamodb_carts.aws_dynamodb_table.this[0]: Refreshing state... [id=retail-store-carts]
+module.retail_app_eks.module.eks_cluster.data.aws_partition.current: Read complete after 0s [id=aws]
+module.retail_app_eks.module.iam_assumable_role_adot_amp.data.aws_partition.current: Read complete after 0s [id=aws]
+module.dependencies.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.incident_reports.aws_s3_bucket_public_access_block.incident_reports: Refreshing state... [id=shopops-incident-reports-877534380276-us-east-1]
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_partition.current[0]: Reading...
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_partition.current[0]: Read complete after 0s [id=aws]
+module.incident_reports.aws_s3_bucket_server_side_encryption_configuration.incident_reports: Refreshing state... [id=shopops-incident-reports-877534380276-us-east-1]
+module.retail_app_eks.module.iam_assumable_role_adot_logs.data.aws_caller_identity.current: Reading...
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_caller_identity.current[0]: Read complete after 0s [id=877534380276]
+module.incident_reports.aws_s3_bucket_versioning.incident_reports: Refreshing state... [id=shopops-incident-reports-877534380276-us-east-1]
+module.retail_app_eks.module.iam_assumable_role_adot_amp.data.aws_caller_identity.current: Read complete after 1s [id=877534380276]
+module.retail_app_eks.module.eks_cluster.data.aws_caller_identity.current: Reading...
+module.retail_app_eks.module.iam_assumable_role_adot_logs.data.aws_caller_identity.current: Read complete after 1s [id=877534380276]
+module.retail_app_eks.module.eks_cluster.aws_cloudwatch_log_group.this[0]: Refreshing state... [id=/aws/eks/retail-store/cluster]
+module.vpc.data.aws_availability_zones.available: Reading...
+module.retail_app_eks.module.iam_assumable_role_adot_logs.data.aws_partition.current: Reading...
+module.retail_app_eks.module.iam_assumable_role_adot_logs.data.aws_partition.current: Read complete after 0s [id=aws]
+module.iam_assumable_role_carts.data.aws_partition.current: Reading...
+module.iam_assumable_role_carts.data.aws_partition.current: Read complete after 0s [id=aws]
+module.dependencies.data.aws_partition.current: Reading...
+module.dependencies.data.aws_partition.current: Read complete after 0s [id=aws]
+module.jenkins.data.aws_ami.amazon_linux: Reading...
+module.retail_app_eks.module.eks_cluster.data.aws_caller_identity.current: Read complete after 0s [id=877534380276]
+module.dependencies.data.aws_caller_identity.current: Reading...
+module.dependencies.data.aws_caller_identity.current: Read complete after 0s [id=877534380276]
+module.retail_app_eks.data.aws_partition.current: Reading...
+module.retail_app_eks.data.aws_partition.current: Read complete after 0s [id=aws]
+module.iam_assumable_role_carts.data.aws_caller_identity.current: Reading...
+module.iam_assumable_role_carts.data.aws_caller_identity.current: Read complete after 0s [id=877534380276]
+module.retail_app_eks.data.aws_region.current: Reading...
+module.retail_app_eks.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.container_images.aws_ecr_repository.services["cart"]: Refreshing state... [id=shopops-cart]
+module.vpc.data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+module.container_images.aws_ecr_repository.services["checkout"]: Refreshing state... [id=shopops-checkout]
+module.container_images.aws_ecr_repository.services["catalog"]: Refreshing state... [id=shopops-catalog]
+module.container_images.aws_ecr_repository.services["orders"]: Refreshing state... [id=shopops-orders]
+module.container_images.aws_ecr_repository.services["ui"]: Refreshing state... [id=shopops-ui]
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_iam_policy_document.this[0]: Reading...
+module.retail_app_eks.module.eks_cluster.module.kms.data.aws_iam_policy_document.this[0]: Read complete after 0s [id=465167651]
+module.jenkins.data.aws_ami.amazon_linux: Read complete after 1s [id=ami-028af12774b1813cb]
+module.vpc.module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-00118b8b6d284eebc]
+module.vpc.module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0df6fc261c1d8e565]
+module.vpc.module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-05574c17332e6fc66]
+module.vpc.module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-0909c1bb3b9371312]
+module.vpc.module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-013e10bd78f84c8e7]
+module.vpc.module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-09619c35f4462239c]
+module.vpc.module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0a69660203414710e]
+module.vpc.module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-01e6de3b0f146dce3]
+module.vpc.module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-06c76bd5404259e87]
+module.vpc.module.vpc.aws_route_table.private[1]: Refreshing state... [id=rtb-06de519019e4b005a]
+module.vpc.module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-046ddc51c8138fb31]
+module.vpc.module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0a69660203414710e1080289494]
+module.vpc.module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0c3205b8fbad926a4]
+module.vpc.module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-09f4edc68a3cd0978]
+module.vpc.module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-03929a0a042fcab98]
+module.vpc.module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0ac08934657778705]
+module.retail_app_eks.module.eks_cluster.aws_security_group.node[0]: Refreshing state... [id=sg-0d1446d945fd8866c]
+module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].data.aws_caller_identity.current: Reading...
+module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].data.aws_partition.current: Reading...
+module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].data.aws_partition.current: Read complete after 0s [id=aws]
+module.retail_app_eks.module.eks_cluster.aws_security_group.cluster[0]: Refreshing state... [id=sg-06265bdc26dc8b135]
+aws_security_group.orders: Refreshing state... [id=sg-0a731eb5203fd67b8]
+module.jenkins.aws_security_group.jenkins: Refreshing state... [id=sg-0f62935323cad7ade]
+aws_security_group.catalog: Refreshing state... [id=sg-01c5b68e6958a81a2]
+aws_security_group.checkout: Refreshing state... [id=sg-075ed6af762fa522b]
+module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].data.aws_caller_identity.current: Read complete after 0s [id=877534380276]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.cluster["ingress_nodes_443"]: Refreshing state... [id=sgrule-3140856405]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_nodes_ephemeral"]: Refreshing state... [id=sgrule-2993703555]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_self_all"]: Refreshing state... [id=sgrule-3902195184]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_kubelet"]: Refreshing state... [id=sgrule-3875372677]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_to_node_all_traffic"]: Refreshing state... [id=sgrule-2603472001]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_8443_webhook"]: Refreshing state... [id=sgrule-1248553020]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_6443_webhook"]: Refreshing state... [id=sgrule-1496798237]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_9443_webhook"]: Refreshing state... [id=sgrule-785013751]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_self_coredns_tcp"]: Refreshing state... [id=sgrule-3975455489]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["egress_all"]: Refreshing state... [id=sgrule-3967426329]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_4443_webhook"]: Refreshing state... [id=sgrule-2423600011]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_cluster_443"]: Refreshing state... [id=sgrule-265618536]
+module.retail_app_eks.module.eks_cluster.aws_security_group_rule.node["ingress_self_coredns_udp"]: Refreshing state... [id=sgrule-1219166446]
+module.jenkins.aws_instance.jenkins: Refreshing state... [id=i-07e96a770223ba626]
+data.aws_eks_cluster_auth.cluster: Reading...
+data.aws_eks_cluster_auth.cluster: Read complete after 0s [id=retail-store]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # module.jenkins.aws_instance.jenkins has changed
+  ~ resource "aws_instance" "jenkins" {
+        id                                   = "i-07e96a770223ba626"
+      ~ public_ip                            = "100.31.250.137" -> "54.225.32.69"
+        tags                                 = {
+            "Name"    = "shopops-jenkins"
+            "Project" = "ShopOps"
+        }
+        # (39 unchanged attributes hidden)
+
+        # (8 unchanged blocks hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_eks_cluster_auth.this will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_cluster_auth" "this" {
+      + id    = (known after apply)
+      + name  = "retail-store"
+      + token = (sensitive value)
+    }
+
+  # data.kubernetes_nodes.vpc_ready_nodes will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "kubernetes_nodes" "vpc_ready_nodes" {
+      + id    = (known after apply)
+      + nodes = (known after apply)
+
+      + metadata {
+          + labels = {
+              + "vpc.amazonaws.com/has-trunk-attached" = "true"
+            }
+        }
+    }
+
+  # data.kubernetes_service.ui_service will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "kubernetes_service" "ui_service" {
+      + id     = (known after apply)
+      + spec   = (known after apply)
+      + status = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "ui"
+          + namespace        = "ui"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # helm_release.carts will be created
+  + resource "helm_release" "carts" {
+      + atomic                     = false
+      + chart                      = "../../../src/cart/chart"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "carts"
+      + namespace                  = "carts"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + (known after apply),
+        ]
+      + verify                     = false
+      + version                    = "1.6.3"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.catalog will be created
+  + resource "helm_release" "catalog" {
+      + atomic                     = false
+      + chart                      = "../../../src/catalog/chart"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "catalog"
+      + namespace                  = "catalog"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + (sensitive value),
+        ]
+      + verify                     = false
+      + version                    = "1.6.3"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.checkout will be created
+  + resource "helm_release" "checkout" {
+      + atomic                     = false
+      + chart                      = "../../../src/checkout/chart"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "checkout"
+      + namespace                  = "checkout"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                image:
+                  repository: public.ecr.aws/aws-containers/retail-store-sample-checkout
+                  tag: 1.6.3
+                
+                
+                securityGroups:
+                  create: true
+                  securityGroupIds:
+                    - sg-075ed6af762fa522b
+                
+                
+                app:
+                  persistence:
+                    provider: redis
+                    redis:
+                      endpoint: 'checkout-redis.checkout.svc.cluster.local:6379'
+                  endpoints:
+                    orders: 'http://orders.orders.svc:80'
+                
+                redis:
+                  create: true
+                  persistentVolume:
+                    enabled: false
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.6.3"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.kube_prometheus_stack will be created
+  + resource "helm_release" "kube_prometheus_stack" {
+      + atomic                     = false
+      + chart                      = "kube-prometheus-stack"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "kube-prometheus-stack"
+      + namespace                  = "monitoring"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + repository                 = "https://prometheus-community.github.io/helm-charts"
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                "grafana":
+                  "persistence":
+                    "accessModes":
+                    - "ReadWriteOnce"
+                    "enabled": true
+                    "size": "5Gi"
+                    "storageClassName": "gp3"
+                "prometheus":
+                  "prometheusSpec":
+                    "storageSpec":
+                      "volumeClaimTemplate":
+                        "spec":
+                          "accessModes":
+                          - "ReadWriteOnce"
+                          "resources":
+                            "requests":
+                              "storage": "10Gi"
+                          "storageClassName": "gp3"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "94.4.0"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.orders will be created
+  + resource "helm_release" "orders" {
+      + atomic                     = false
+      + chart                      = "../../../src/orders/chart"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "orders"
+      + namespace                  = "orders"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                image:
+                  repository: public.ecr.aws/aws-containers/retail-store-sample-orders
+                  tag: 1.6.3
+                
+                
+                securityGroups:
+                  create: true
+                  securityGroupIds:
+                    - sg-0a731eb5203fd67b8
+                
+                
+                app:
+                  persistence:
+                    provider: in-memory
+                    database: orders
+                    secret:
+                      create: false
+                
+                  messaging:
+                    provider: in-memory
+                    rabbitmq:
+                      secret:
+                        create: false
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.6.3"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # helm_release.ui will be created
+  + resource "helm_release" "ui" {
+      + atomic                     = false
+      + chart                      = "../../../src/ui/chart"
+      + cleanup_on_fail            = false
+      + create_namespace           = false
+      + dependency_update          = false
+      + disable_crd_hooks          = false
+      + disable_openapi_validation = false
+      + disable_webhooks           = false
+      + force_update               = false
+      + id                         = (known after apply)
+      + lint                       = false
+      + max_history                = 0
+      + metadata                   = (known after apply)
+      + name                       = "ui"
+      + namespace                  = "ui"
+      + pass_credentials           = false
+      + recreate_pods              = false
+      + render_subchart_notes      = true
+      + replace                    = false
+      + reset_values               = false
+      + reuse_values               = false
+      + set_wo                     = (write-only attribute)
+      + skip_crds                  = false
+      + status                     = "deployed"
+      + take_ownership             = false
+      + timeout                    = 300
+      + upgrade_install            = false
+      + values                     = [
+          + <<-EOT
+                image:
+                  repository: public.ecr.aws/aws-containers/retail-store-sample-ui
+                  tag: 1.6.3
+                
+                app:
+                  endpoints:
+                    catalog: http://catalog.catalog.svc:80
+                    carts: http://carts.carts.svc:80
+                    orders: http://orders.orders.svc:80
+                    checkout: http://checkout.checkout.svc:80
+                
+                  search:
+                    enabled: false
+                
+                
+                
+                
+                service:
+                  type: LoadBalancer
+                  annotations:
+                    service.beta.kubernetes.io/aws-load-balancer-type: external 
+                    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+                    service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip
+                    service.beta.kubernetes.io/aws-load-balancer-attributes: "load_balancing.cross_zone.enabled=true"
+            EOT,
+        ]
+      + verify                     = false
+      + version                    = "1.6.3"
+      + wait                       = true
+      + wait_for_jobs              = false
+    }
+
+  # kubernetes_namespace_v1.carts will be created
+  + resource "kubernetes_namespace_v1" "carts" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "carts"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.catalog will be created
+  + resource "kubernetes_namespace_v1" "catalog" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "catalog"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.checkout will be created
+  + resource "kubernetes_namespace_v1" "checkout" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "checkout"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.monitoring will be created
+  + resource "kubernetes_namespace_v1" "monitoring" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "monitoring"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.orders will be created
+  + resource "kubernetes_namespace_v1" "orders" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "orders"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_namespace_v1.ui will be created
+  + resource "kubernetes_namespace_v1" "ui" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "ui"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # kubernetes_storage_class_v1.gp3 will be created
+  + resource "kubernetes_storage_class_v1" "gp3" {
+      + allow_volume_expansion = true
+      + id                     = (known after apply)
+      + parameters             = {
+          + "encrypted" = "true"
+          + "type"      = "gp3"
+        }
+      + reclaim_policy         = "Delete"
+      + storage_provisioner    = "ebs.csi.aws.com"
+      + volume_binding_mode    = "WaitForFirstConsumer"
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "gp3"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # null_resource.addons_blocker will be created
+  + resource "null_resource" "addons_blocker" {
+      + id       = (known after apply)
+      + triggers = {
+          + "blocker" = (known after apply)
+        }
+    }
+
+  # null_resource.cluster_blocker will be created
+  + resource "null_resource" "cluster_blocker" {
+      + id       = (known after apply)
+      + triggers = {
+          + "blocker" = (known after apply)
+        }
+    }
+
+  # null_resource.restart_pods will be created
+  + resource "null_resource" "restart_pods" {
+      + id       = (known after apply)
+      + triggers = {
+          + "opentelemetry_enabled" = "false"
+        }
+    }
+
+  # time_sleep.restart_pods will be created
+  + resource "time_sleep" "restart_pods" {
+      + create_duration = "30s"
+      + id              = (known after apply)
+      + triggers        = {
+          + "opentelemetry_enabled" = "false"
+        }
+    }
+
+  # time_sleep.workloads will be created
+  + resource "time_sleep" "workloads" {
+      + create_duration  = "30s"
+      + destroy_duration = "60s"
+      + id               = (known after apply)
+    }
+
+  # module.dependencies.aws_iam_policy.carts_dynamo will be created
+  + resource "aws_iam_policy" "carts_dynamo" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Dynamo policy for carts application"
+      + id               = (known after apply)
+      + name             = "retail-store-carts-dynamo"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "dynamodb:GetItem",
+                          + "dynamodb:PutItem",
+                          + "dynamodb:UpdateItem",
+                          + "dynamodb:DeleteItem",
+                          + "dynamodb:Query",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:dynamodb:us-east-1:877534380276:table/retail-store-carts",
+                          + "arn:aws:dynamodb:us-east-1:877534380276:table/retail-store-carts/index/*",
+                        ]
+                      + Sid      = "AllAPIActionsOnCart"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + policy_id        = (known after apply)
+      + tags_all         = (known after apply)
+    }
+
+  # module.iam_assumable_role_carts.data.aws_iam_policy_document.assume_role_with_oidc[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "assume_role_with_oidc" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement (known after apply)
+    }
+
+  # module.iam_assumable_role_carts.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "retail-store-carts-dynamo"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all              = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + unique_id             = (known after apply)
+        # (2 unchanged attributes hidden)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam_assumable_role_carts.aws_iam_role_policy_attachment.custom[0] will be created
+  + resource "aws_iam_role_policy_attachment" "custom" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "retail-store-carts-dynamo"
+    }
+
+  # module.monitoring.aws_cloudwatch_metric_alarm.eks_node_cpu will be created
+  + resource "aws_cloudwatch_metric_alarm" "eks_node_cpu" {
+      + actions_enabled                       = true
+      + alarm_actions                         = [
+          + "arn:aws:sns:us-east-1:877534380276:shopops-incidents-alerts",
+        ]
+      + alarm_description                     = "EKS worker node CPU utilization exceeds 75%"
+      + alarm_name                            = "shopops-eks-node-cpu-high"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "GreaterThanThreshold"
+      + dimensions                            = (known after apply)
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "CPUUtilization"
+      + namespace                             = "AWS/EC2"
+      + period                                = 300
+      + statistic                             = "Average"
+      + tags                                  = {
+          + "Project" = "ShopOps"
+        }
+      + tags_all                              = {
+          + "Project" = "ShopOps"
+        }
+      + threshold                             = 75
+      + treat_missing_data                    = "notBreaching"
+    }
+
+  # module.monitoring.aws_lambda_function.incident_handler will be created
+  + resource "aws_lambda_function" "incident_handler" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + description                    = "Stores CloudWatch incidents in DynamoDB and S3"
+      + filename                       = "../../lib/monitoring/lambda_function.zip"
+      + function_name                  = "shopops-incident-handler"
+      + handler                        = "lambda_function.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + reserved_concurrent_executions = -1
+      + role                           = "arn:aws:iam::877534380276:role/LabRole"
+      + runtime                        = "python3.12"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "lwejWpIu9JmiLyFiJIQPNbaZTk4SOP8K+KcqSoCjMjM="
+      + source_code_size               = (known after apply)
+      + tags                           = {
+          + "Project" = "ShopOps"
+        }
+      + tags_all                       = {
+          + "Project" = "ShopOps"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "INCIDENTS_TABLE" = "shopops-incidents"
+              + "REPORTS_BUCKET"  = "shopops-incident-reports-877534380276-us-east-1"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
+  # module.monitoring.aws_lambda_permission.allow_sns will be created
+  + resource "aws_lambda_permission" "allow_sns" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "shopops-incident-handler"
+      + id                  = (known after apply)
+      + principal           = "sns.amazonaws.com"
+      + source_arn          = "arn:aws:sns:us-east-1:877534380276:shopops-incidents-alerts"
+      + statement_id        = "AllowExecutionFromSNS"
+      + statement_id_prefix = (known after apply)
+    }
+
+  # module.monitoring.aws_sns_topic_subscription.lambda will be created
+  + resource "aws_sns_topic_subscription" "lambda" {
+      + arn                             = (known after apply)
+      + confirmation_timeout_in_minutes = 1
+      + confirmation_was_authenticated  = (known after apply)
+      + endpoint                        = (known after apply)
+      + endpoint_auto_confirms          = false
+      + filter_policy_scope             = (known after apply)
+      + id                              = (known after apply)
+      + owner_id                        = (known after apply)
+      + pending_confirmation            = (known after apply)
+      + protocol                        = "lambda"
+      + raw_message_delivery            = false
+      + topic_arn                       = "arn:aws:sns:us-east-1:877534380276:shopops-incidents-alerts"
+    }
+
+  # module.retail_app_eks.aws_eks_addon.adot will be created
+  + resource "aws_eks_addon" "adot" {
+      + addon_name                  = "adot"
+      + addon_version               = (known after apply)
+      + arn                         = (known after apply)
+      + cluster_name                = "retail-store"
+      + configuration_values        = jsonencode(
+            {
+              + collector = {}
+            }
+        )
+      + created_at                  = (known after apply)
+      + id                          = (known after apply)
+      + modified_at                 = (known after apply)
+      + preserve                    = false
+      + resolve_conflicts_on_create = "OVERWRITE"
+      + resolve_conflicts_on_update = "OVERWRITE"
+      + tags                        = (known after apply)
+      + tags_all                    = (known after apply)
+    }
+
+  # module.retail_app_eks.kubernetes_cluster_role_binding_v1.adot will be created
+  + resource "kubernetes_cluster_role_binding_v1" "adot" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "eks:addon-manager-otel"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + role_ref {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "ClusterRole"
+          + name      = "eks:addon-manager-otel"
+        }
+
+      + subject {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "User"
+          + name      = "eks:addon-manager"
+          + namespace = "default"
+        }
+    }
+
+  # module.retail_app_eks.kubernetes_cluster_role_v1.adot will be created
+  + resource "kubernetes_cluster_role_v1" "adot" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "eks:addon-manager-otel"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + rule {
+          + api_groups     = [
+              + "apiextensions.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetrycollectors.opentelemetry.io",
+              + "instrumentations.opentelemetry.io",
+            ]
+          + resources      = [
+              + "customresourcedefinitions",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-system",
+            ]
+          + resources      = [
+              + "namespaces",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "rbac.authorization.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-manager-role",
+              + "opentelemetry-operator-metrics-reader",
+              + "opentelemetry-operator-proxy-role",
+            ]
+          + resources      = [
+              + "clusterroles",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "rbac.authorization.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-manager-rolebinding",
+              + "opentelemetry-operator-proxy-rolebinding",
+            ]
+          + resources      = [
+              + "clusterrolebindings",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "admissionregistration.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-mutating-webhook-configuration",
+              + "opentelemetry-operator-validating-webhook-configuration",
+            ]
+          + resources      = [
+              + "mutatingwebhookconfigurations",
+              + "validatingwebhookconfigurations",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "networking.k8s.io",
+            ]
+          + resources  = [
+              + "ingresses",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + non_resource_urls = [
+              + "/metrics",
+            ]
+          + verbs             = [
+              + "get",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "configmaps",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "events",
+            ]
+          + verbs      = [
+              + "create",
+              + "patch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "namespaces",
+            ]
+          + verbs      = [
+              + "list",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "serviceaccounts",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "services",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "apps",
+            ]
+          + resources  = [
+              + "daemonsets",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "apps",
+            ]
+          + resources  = [
+              + "deployments",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "apps",
+            ]
+          + resources  = [
+              + "replicasets",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "apps",
+            ]
+          + resources  = [
+              + "statefulsets",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "autoscaling",
+            ]
+          + resources  = [
+              + "horizontalpodautoscalers",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "coordination.k8s.io",
+            ]
+          + resources  = [
+              + "leases",
+            ]
+          + verbs      = [
+              + "create",
+              + "get",
+              + "list",
+              + "update",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "opentelemetry.io",
+            ]
+          + resources  = [
+              + "opentelemetrycollectors",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "opentelemetry.io",
+            ]
+          + resources  = [
+              + "opentelemetrycollectors/finalizers",
+            ]
+          + verbs      = [
+              + "get",
+              + "patch",
+              + "update",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "opentelemetry.io",
+            ]
+          + resources  = [
+              + "opentelemetrycollectors/status",
+            ]
+          + verbs      = [
+              + "get",
+              + "patch",
+              + "update",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "opentelemetry.io",
+            ]
+          + resources  = [
+              + "instrumentations",
+            ]
+          + verbs      = [
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "authentication.k8s.io",
+            ]
+          + resources  = [
+              + "tokenreviews",
+            ]
+          + verbs      = [
+              + "create",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + "authorization.k8s.io",
+            ]
+          + resources  = [
+              + "subjectaccessreviews",
+            ]
+          + verbs      = [
+              + "create",
+            ]
+        }
+    }
+
+  # module.retail_app_eks.kubernetes_namespace_v1.adot will be created
+  + resource "kubernetes_namespace_v1" "adot" {
+      + id                               = (known after apply)
+      + wait_for_default_service_account = false
+
+      + metadata {
+          + generation       = (known after apply)
+          + labels           = {
+              + "control-plane" = "controller-manager"
+            }
+          + name             = "opentelemetry-operator-system"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+    }
+
+  # module.retail_app_eks.kubernetes_role_binding_v1.adot will be created
+  + resource "kubernetes_role_binding_v1" "adot" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "eks:addon-manager"
+          + namespace        = "opentelemetry-operator-system"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + role_ref {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "Role"
+          + name      = "eks:addon-manager"
+        }
+
+      + subject {
+          + api_group = "rbac.authorization.k8s.io"
+          + kind      = "User"
+          + name      = "eks:addon-manager"
+          + namespace = "default"
+        }
+    }
+
+  # module.retail_app_eks.kubernetes_role_v1.adot will be created
+  + resource "kubernetes_role_v1" "adot" {
+      + id = (known after apply)
+
+      + metadata {
+          + generation       = (known after apply)
+          + name             = "eks:addon-manager"
+          + namespace        = "opentelemetry-operator-system"
+          + resource_version = (known after apply)
+          + uid              = (known after apply)
+        }
+
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-controller-manager",
+            ]
+          + resources      = [
+              + "serviceaccounts",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "rbac.authorization.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-leader-election-role",
+            ]
+          + resources      = [
+              + "roles",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "rbac.authorization.k8s.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-leader-election-rolebinding",
+            ]
+          + resources      = [
+              + "rolebindings",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + null,
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-controller-manager-metrics-service",
+              + "opentelemetry-operator-webhook-service",
+            ]
+          + resources      = [
+              + "services",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "apps",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-controller-manager",
+            ]
+          + resources      = [
+              + "deployments",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups     = [
+              + "cert-manager.io",
+            ]
+          + resource_names = [
+              + "opentelemetry-operator-selfsigned-issuer",
+              + "opentelemetry-operator-serving-cert",
+            ]
+          + resources      = [
+              + "certificates",
+              + "issuers",
+            ]
+          + verbs          = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "configmaps",
+            ]
+          + verbs      = [
+              + "create",
+              + "delete",
+              + "get",
+              + "list",
+              + "patch",
+              + "update",
+              + "watch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "configmaps/status",
+            ]
+          + verbs      = [
+              + "get",
+              + "patch",
+              + "update",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "events",
+            ]
+          + verbs      = [
+              + "create",
+              + "patch",
+            ]
+        }
+      + rule {
+          + api_groups = [
+              + null,
+            ]
+          + resources  = [
+              + "pods",
+            ]
+          + verbs      = [
+              + "list",
+            ]
+        }
+    }
+
+  # module.retail_app_eks.null_resource.addons_blocker will be created
+  + resource "null_resource" "addons_blocker" {
+      + id = (known after apply)
+    }
+
+  # module.retail_app_eks.null_resource.cluster_blocker will be created
+  + resource "null_resource" "cluster_blocker" {
+      + id = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.data.aws_eks_addon_version.this["aws-ebs-csi-driver"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "aws-ebs-csi-driver"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.33"
+      + most_recent        = true
+      + version            = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.data.aws_eks_addon_version.this["coredns"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "coredns"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.33"
+      + most_recent        = true
+      + version            = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.data.aws_eks_addon_version.this["kube-proxy"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "kube-proxy"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.33"
+      + most_recent        = true
+      + version            = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.data.aws_eks_addon_version.this["vpc-cni"] will be read during apply
+  # (depends on a resource or a module with changes pending)
+ <= data "aws_eks_addon_version" "this" {
+      + addon_name         = "vpc-cni"
+      + id                 = (known after apply)
+      + kubernetes_version = "1.33"
+      + most_recent        = true
+      + version            = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.data.tls_certificate.this[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "tls_certificate" "this" {
+      + certificates = (known after apply)
+      + id           = (known after apply)
+      + url          = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_ec2_tag.cluster_primary_security_group["created-by"] will be created
+  + resource "aws_ec2_tag" "cluster_primary_security_group" {
+      + id          = (known after apply)
+      + key         = "created-by"
+      + resource_id = (known after apply)
+      + value       = "retail-store-sample-app"
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_ec2_tag.cluster_primary_security_group["environment-name"] will be created
+  + resource "aws_ec2_tag" "cluster_primary_security_group" {
+      + id          = (known after apply)
+      + key         = "environment-name"
+      + resource_id = (known after apply)
+      + value       = "retail-store"
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_eks_addon.this["aws-ebs-csi-driver"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name           = "aws-ebs-csi-driver"
+      + addon_version        = (known after apply)
+      + arn                  = (known after apply)
+      + cluster_name         = "retail-store"
+      + configuration_values = (known after apply)
+      + created_at           = (known after apply)
+      + id                   = (known after apply)
+      + modified_at          = (known after apply)
+      + resolve_conflicts    = "OVERWRITE"
+      + tags                 = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all             = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+
+      + timeouts {}
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_eks_addon.this["coredns"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name           = "coredns"
+      + addon_version        = (known after apply)
+      + arn                  = (known after apply)
+      + cluster_name         = "retail-store"
+      + configuration_values = (known after apply)
+      + created_at           = (known after apply)
+      + id                   = (known after apply)
+      + modified_at          = (known after apply)
+      + resolve_conflicts    = "OVERWRITE"
+      + tags                 = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all             = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+
+      + timeouts {}
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_eks_addon.this["kube-proxy"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name           = "kube-proxy"
+      + addon_version        = (known after apply)
+      + arn                  = (known after apply)
+      + cluster_name         = "retail-store"
+      + configuration_values = (known after apply)
+      + created_at           = (known after apply)
+      + id                   = (known after apply)
+      + modified_at          = (known after apply)
+      + resolve_conflicts    = "OVERWRITE"
+      + tags                 = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all             = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+
+      + timeouts {}
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_eks_addon.this["vpc-cni"] will be created
+  + resource "aws_eks_addon" "this" {
+      + addon_name           = "vpc-cni"
+      + addon_version        = (known after apply)
+      + arn                  = (known after apply)
+      + cluster_name         = "retail-store"
+      + configuration_values = (known after apply)
+      + created_at           = (known after apply)
+      + id                   = (known after apply)
+      + modified_at          = (known after apply)
+      + resolve_conflicts    = "OVERWRITE"
+      + tags                 = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all             = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+
+      + timeouts {}
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_eks_cluster.this[0] will be created
+  + resource "aws_eks_cluster" "this" {
+      + arn                           = (known after apply)
+      + bootstrap_self_managed_addons = true
+      + certificate_authority         = (known after apply)
+      + cluster_id                    = (known after apply)
+      + created_at                    = (known after apply)
+      + enabled_cluster_log_types     = [
+          + "api",
+          + "audit",
+          + "authenticator",
+        ]
+      + endpoint                      = (known after apply)
+      + id                            = (known after apply)
+      + identity                      = (known after apply)
+      + name                          = "retail-store"
+      + platform_version              = (known after apply)
+      + role_arn                      = "arn:aws:iam::877534380276:role/LabRole"
+      + status                        = (known after apply)
+      + tags                          = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all                      = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + version                       = "1.33"
+
+      + access_config (known after apply)
+
+      + encryption_config {
+          + resources = [
+              + "secrets",
+            ]
+
+          + provider {
+              + key_arn = (known after apply)
+            }
+        }
+
+      + kubernetes_network_config {
+          + ip_family         = (known after apply)
+          + service_ipv4_cidr = (known after apply)
+          + service_ipv6_cidr = (known after apply)
+
+          + elastic_load_balancing (known after apply)
+        }
+
+      + timeouts {}
+
+      + upgrade_policy (known after apply)
+
+      + vpc_config {
+          + cluster_security_group_id = (known after apply)
+          + endpoint_private_access   = true
+          + endpoint_public_access    = true
+          + public_access_cidrs       = [
+              + "0.0.0.0/0",
+            ]
+          + security_group_ids        = [
+              + "sg-06265bdc26dc8b135",
+            ]
+          + subnet_ids                = [
+              + "subnet-013e10bd78f84c8e7",
+              + "subnet-01e6de3b0f146dce3",
+            ]
+          + vpc_id                    = (known after apply)
+        }
+    }
+
+  # module.retail_app_eks.module.eks_cluster.aws_iam_openid_connect_provider.oidc_provider[0] will be created
+  + resource "aws_iam_openid_connect_provider" "oidc_provider" {
+      + arn             = (known after apply)
+      + client_id_list  = [
+          + "sts.amazonaws.com",
+        ]
+      + id              = (known after apply)
+      + tags            = {
+          + "Name"             = "retail-store-eks-irsa"
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all        = {
+          + "Name"             = "retail-store-eks-irsa"
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + thumbprint_list = (known after apply)
+      + url             = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.time_sleep.this[0] will be created
+  + resource "time_sleep" "this" {
+      + create_duration = "30s"
+      + id              = (known after apply)
+      + triggers        = {
+          + "cluster_certificate_authority_data" = (known after apply)
+          + "cluster_endpoint"                   = (known after apply)
+          + "cluster_name"                       = "retail-store"
+          + "cluster_version"                    = "1.33"
+        }
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_amp.data.aws_iam_policy_document.assume_role_with_oidc[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "assume_role_with_oidc" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement (known after apply)
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_amp.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "retail-store-adot-col-xray"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+        # (2 unchanged attributes hidden)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_amp.aws_iam_role_policy_attachment.custom[0] will be created
+  + resource "aws_iam_role_policy_attachment" "custom" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess"
+      + role       = "retail-store-adot-col-xray"
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_logs.data.aws_iam_policy_document.assume_role_with_oidc[0] will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "assume_role_with_oidc" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement (known after apply)
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_logs.aws_iam_role.this[0] will be created
+  + resource "aws_iam_role" "this" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = (known after apply)
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "retail-store-adot-col-logs"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags_all              = (known after apply)
+      + unique_id             = (known after apply)
+        # (2 unchanged attributes hidden)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.retail_app_eks.module.iam_assumable_role_adot_logs.aws_iam_role_policy_attachment.custom[0] will be created
+  + resource "aws_iam_role_policy_attachment" "custom" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+      + role       = "retail-store-adot-col-logs"
+    }
+
+  # module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].aws_eks_node_group.this[0] will be created
+  + resource "aws_eks_node_group" "this" {
+      + ami_type               = (known after apply)
+      + arn                    = (known after apply)
+      + capacity_type          = (known after apply)
+      + cluster_name           = "retail-store"
+      + disk_size              = (known after apply)
+      + force_update_version   = true
+      + id                     = (known after apply)
+      + instance_types         = [
+          + "t3.medium",
+        ]
+      + node_group_name        = (known after apply)
+      + node_group_name_prefix = "shopops-workers-"
+      + node_role_arn          = "arn:aws:iam::877534380276:role/LabRole"
+      + release_version        = (known after apply)
+      + resources              = (known after apply)
+      + status                 = (known after apply)
+      + subnet_ids             = [
+          + "subnet-013e10bd78f84c8e7",
+          + "subnet-01e6de3b0f146dce3",
+        ]
+      + tags                   = {
+          + "Name"             = "shopops-workers"
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all               = {
+          + "Name"             = "shopops-workers"
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + version                = "1.33"
+
+      + launch_template {
+          + id      = (known after apply)
+          + name    = (known after apply)
+          + version = (known after apply)
+        }
+
+      + node_repair_config (known after apply)
+
+      + scaling_config {
+          + desired_size = 2
+          + max_size     = 2
+          + min_size     = 2
+        }
+
+      + timeouts {}
+
+      + update_config {
+          + max_unavailable_percentage = 33
+        }
+    }
+
+  # module.retail_app_eks.module.eks_cluster.module.eks_managed_node_group["shopops_workers"].aws_launch_template.this[0] will be created
+  + resource "aws_launch_template" "this" {
+      + arn                    = (known after apply)
+      + default_version        = (known after apply)
+      + description            = "Custom launch template for shopops-workers EKS managed node group"
+      + id                     = (known after apply)
+      + latest_version         = (known after apply)
+      + name                   = (known after apply)
+      + name_prefix            = "shopops_workers-"
+      + tags                   = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all               = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + update_default_version = true
+      + vpc_security_group_ids = [
+          + "sg-0d1446d945fd8866c",
+        ]
+        # (2 unchanged attributes hidden)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = (known after apply)
+          + http_put_response_hop_limit = 2
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + monitoring {
+          + enabled = true
+        }
+
+      + tag_specifications {
+          + resource_type = "instance"
+          + tags          = {
+              + "Name"             = "shopops-workers"
+              + "created-by"       = "retail-store-sample-app"
+              + "environment-name" = "retail-store"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "network-interface"
+          + tags          = {
+              + "Name"             = "shopops-workers"
+              + "created-by"       = "retail-store-sample-app"
+              + "environment-name" = "retail-store"
+            }
+        }
+      + tag_specifications {
+          + resource_type = "volume"
+          + tags          = {
+              + "Name"             = "shopops-workers"
+              + "created-by"       = "retail-store-sample-app"
+              + "environment-name" = "retail-store"
+            }
+        }
+    }
+
+  # module.retail_app_eks.module.eks_cluster.module.kms.aws_kms_alias.this["cluster"] will be created
+  + resource "aws_kms_alias" "this" {
+      + arn            = (known after apply)
+      + id             = (known after apply)
+      + name           = "alias/eks/retail-store"
+      + name_prefix    = (known after apply)
+      + target_key_arn = (known after apply)
+      + target_key_id  = (known after apply)
+    }
+
+  # module.retail_app_eks.module.eks_cluster.module.kms.aws_kms_key.this[0] will be created
+  + resource "aws_kms_key" "this" {
+      + arn                                = (known after apply)
+      + bypass_policy_lockout_safety_check = false
+      + customer_master_key_spec           = "SYMMETRIC_DEFAULT"
+      + description                        = "retail-store cluster encryption key"
+      + enable_key_rotation                = true
+      + id                                 = (known after apply)
+      + is_enabled                         = true
+      + key_id                             = (known after apply)
+      + key_usage                          = "ENCRYPT_DECRYPT"
+      + multi_region                       = false
+      + policy                             = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "kms:*"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::877534380276:root"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "Default"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:Update*",
+                          + "kms:UntagResource",
+                          + "kms:TagResource",
+                          + "kms:ScheduleKeyDeletion",
+                          + "kms:Revoke*",
+                          + "kms:ReplicateKey",
+                          + "kms:Put*",
+                          + "kms:List*",
+                          + "kms:ImportKeyMaterial",
+                          + "kms:Get*",
+                          + "kms:Enable*",
+                          + "kms:Disable*",
+                          + "kms:Describe*",
+                          + "kms:Delete*",
+                          + "kms:Create*",
+                          + "kms:CancelKeyDeletion",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::877534380276:role/LabRole"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "KeyAdministration"
+                    },
+                  + {
+                      + Action    = [
+                          + "kms:ReEncrypt*",
+                          + "kms:GenerateDataKey*",
+                          + "kms:Encrypt",
+                          + "kms:DescribeKey",
+                          + "kms:Decrypt",
+                        ]
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + AWS = "arn:aws:iam::877534380276:role/LabRole"
+                        }
+                      + Resource  = "*"
+                      + Sid       = "KeyUsage"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + rotation_period_in_days            = (known after apply)
+      + tags                               = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+      + tags_all                           = {
+          + "created-by"       = "retail-store-sample-app"
+          + "environment-name" = "retail-store"
+        }
+    }
+
+Plan: 50 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + configure_kubectl = "aws eks --region us-east-1 update-kubeconfig --name retail-store"
+  + retail_app_url    = (known after apply)
+
+Warning: Argument is deprecated
+
+  with module.retail_app_eks.module.eks_cluster.aws_eks_addon.this["coredns"],
+  on ..\..\lib\eks\eks_module\main.tf line 393, in resource "aws_eks_addon" "this":
+ 393:   resolve_conflicts        = try(each.value.resolve_conflicts, "OVERWRITE")
+
+resolve_conflicts is deprecated. The resolve_conflicts attribute can't be set to "PRESERVE" on initial resource creation.
+Use resolve_conflicts_on_create and/or resolve_conflicts_on_update instead.
+
+ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇ
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...

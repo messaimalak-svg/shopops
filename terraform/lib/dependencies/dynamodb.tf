@@ -1,9 +1,11 @@
+
 module "dynamodb_carts" {
   source  = "terraform-aws-modules/dynamodb-table/aws"
   version = "3.3.0"
 
-  name     = "${var.environment_name}-carts"
-  hash_key = "id"
+  name         = "${var.environment_name}-carts"
+  hash_key     = "id"
+  billing_mode = "PAY_PER_REQUEST"
 
   attributes = [
     {
@@ -27,6 +29,19 @@ module "dynamodb_carts" {
   tags = var.tags
 }
 
+resource "aws_dynamodb_table" "incidents" {
+  name         = "shopops-incidents"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "id"
+
+  attribute {
+    name = "id"
+    type = "S"
+  }
+
+  tags = var.tags
+}
+
 resource "aws_iam_policy" "carts_dynamo" {
   name        = "${var.environment_name}-carts-dynamo"
   path        = "/"
@@ -39,7 +54,13 @@ resource "aws_iam_policy" "carts_dynamo" {
     {
       "Sid": "AllAPIActionsOnCart",
       "Effect": "Allow",
-      "Action": "dynamodb:*",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query"
+      ],
       "Resource": [
         "arn:${local.aws_partition}:dynamodb:${local.aws_region}:${local.aws_account_id}:table/${module.dynamodb_carts.dynamodb_table_id}",
         "arn:${local.aws_partition}:dynamodb:${local.aws_region}:${local.aws_account_id}:table/${module.dynamodb_carts.dynamodb_table_id}/index/*"
@@ -48,5 +69,4 @@ resource "aws_iam_policy" "carts_dynamo" {
   ]
 }
 EOF
-  tags   = var.tags
 }

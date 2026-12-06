@@ -1,4 +1,5 @@
 module "orders_rds" {
+  count   = var.enable_managed_services ? 1 : 0
   source  = "terraform-aws-modules/rds-aurora/aws"
   version = "7.7.1"
 
@@ -16,7 +17,7 @@ module "orders_rds" {
 
   allowed_security_groups = concat(var.allowed_security_group_ids, [var.orders_security_group_id])
 
-  master_password        = random_string.orders_db_master.result
+  master_password        = random_string.orders_db_master[0].result
   create_random_password = false
   database_name          = "orders"
   storage_encrypted      = true
@@ -35,6 +36,7 @@ module "orders_rds" {
 }
 
 resource "random_string" "orders_db_master" {
+  count   = var.enable_managed_services ? 1 : 0
   length  = 10
   special = false
 }

@@ -6,30 +6,17 @@ image:
 opentelemetry:
   enabled: true
   instrumentation: ${opentelemetry_instrumentation}
-%{ else }
-securityGroups:
-  create: true
-
-  securityGroupIds:
-  - ${security_group_id}
 %{ endif }
 
 app:
   persistence:
-    provider: 'postgres'
-    endpoint: '${database_endpoint_host}:${database_endpoint_port}'
-    database: '${database_name}'
-
+    provider: in-memory
+    database: orders
     secret:
-      username: ${database_username}
-      password: "${database_password}"
+      create: false
 
   messaging:
-    provider: 'rabbitmq'
-
+    provider: in-memory
     rabbitmq:
-      addresses: ["${rabbitmq_endpoint}"]
-
       secret:
-        username: ${rabbitmq_username}
-        password: "${rabbitmq_password}"
+        create: false

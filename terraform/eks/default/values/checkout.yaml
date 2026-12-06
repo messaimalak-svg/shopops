@@ -6,19 +6,17 @@ image:
 opentelemetry:
   enabled: true
   instrumentation: ${opentelemetry_instrumentation}
-%{ else }
-securityGroups:
-  create: true
-
-  securityGroupIds:
-  - ${security_group_id}
 %{ endif }
 
 app:
   persistence:
-    provider: 'redis'
+    provider: redis
     redis:
       endpoint: '${redis_address}:${redis_port}'
-
   endpoints:
     orders: 'http://orders.orders.svc:80'
+
+redis:
+  create: true
+  persistentVolume:
+    enabled: false
