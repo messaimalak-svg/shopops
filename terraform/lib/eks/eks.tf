@@ -1,7 +1,7 @@
 
 module "eks_cluster" {
-  source = "./eks_module"
-
+  source  = "terraform-aws-modules/eks/aws"
+  version = "~> 19.9"
 
 
   cluster_name           = var.environment_name
