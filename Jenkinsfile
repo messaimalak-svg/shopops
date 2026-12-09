@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -56,7 +57,7 @@ pipeline {
             steps {
                 dir('src/cart') {
                     sh '''
-                        docker build --pull --no-cache --progress=plain -f- . <<'EOF'
+                        docker build --pull --no-cache -f- . <<'EOF'
 FROM maven:3.9-eclipse-temurin-21
 WORKDIR /app
 COPY . .
@@ -71,7 +72,7 @@ EOF
             steps {
                 dir('src/orders') {
                     sh '''
-                        docker build --pull --no-cache --progress=plain -f- . <<'EOF'
+                        docker build --pull --no-cache -f- . <<'EOF'
 FROM maven:3.9-eclipse-temurin-21
 WORKDIR /app
 COPY . .
@@ -86,7 +87,7 @@ EOF
             steps {
                 dir('src/ui') {
                     sh '''
-                        docker build --pull --no-cache --progress=plain -f- . <<'EOF'
+                        docker build --pull --no-cache -f- . <<'EOF'
 FROM maven:3.9-eclipse-temurin-21
 WORKDIR /app
 COPY . .
@@ -104,9 +105,11 @@ EOF
                     docker build --pull --no-cache -t shopops-checkout:ci src/checkout
                     docker build --pull --no-cache -t shopops-cart:ci src/cart
                     docker build --pull --no-cache -t shopops-orders:ci src/orders
+
                     docker build --pull --no-cache \
                         -t shopops-ui:ci \
                         -t "$IMAGE_URI" src/ui
+
                     docker build --pull --no-cache -t shopops-load-generator:ci src/load-generator
                 '''
             }
@@ -149,6 +152,7 @@ EOF
                     kubectl get nodes
 
                     NODE_COUNT=$(kubectl get nodes --no-headers | wc -l)
+
                     if [ "$NODE_COUNT" -eq 0 ]; then
                         echo "ERREUR : aucun noeud EKS disponible."
                         exit 1
@@ -182,3 +186,4 @@ EOF
         }
     }
 }
+```
