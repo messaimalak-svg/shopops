@@ -4,13 +4,12 @@ pipeline {
 
     environment {
         AWS_REGION = 'us-east-1'
-        ECR_REPOSITORY = 'retail-ui'
-        EKS_CLUSTER = 'eks-shopops'
+        ECR_REPOSITORY = 'shopops-ui'
+        EKS_CLUSTER = 'retail-store'
         K8S_NAMESPACE = 'retail'
 
-        // A confirmer avec le membre qui configure Kubernetes
-        K8S_DEPLOYMENT = 'REPLACE_DEPLOYMENT'
-        K8S_CONTAINER = 'REPLACE_CONTAINER'
+        K8S_DEPLOYMENT = 'ui'
+        K8S_CONTAINER = 'ui'
     }
 
     stages {
