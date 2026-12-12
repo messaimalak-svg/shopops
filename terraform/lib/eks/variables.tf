@@ -1,43 +1,42 @@
 variable "environment_name" {
-  description = "Name of the environment"
+  description = "Name of the ShopOps environment"
   type        = string
 }
 
 variable "cluster_version" {
-  description = "EKS cluster version."
+  description = "Kubernetes version for EKS"
   type        = string
-  default     = "1.31"
-}
-
-variable "tags" {
-  description = "List of tags to be associated with resources."
-  default     = {}
-  type        = map(string)
 }
 
 variable "vpc_id" {
-  description = "VPC ID used to create EKS cluster."
+  description = "ID of the VPC"
   type        = string
 }
 
 variable "vpc_cidr" {
-  description = "VPC ID used to create EKS cluster."
+  description = "CIDR block of the VPC"
   type        = string
 }
 
 variable "subnet_ids" {
-  description = "List of private subnet IDs used by EKS cluster nodes."
+  description = "Subnet IDs used by EKS"
   type        = list(string)
 }
 
+variable "tags" {
+  description = "Tags applied to AWS resources"
+  type        = map(string)
+  default     = {}
+}
+
 variable "istio_enabled" {
-  description = "Boolean value that enables istio."
+  description = "Enable Istio"
   type        = bool
   default     = false
 }
 
 variable "opentelemetry_enabled" {
-  description = "Boolean value that enables OpenTelemetry."
+  description = "Enable OpenTelemetry"
   type        = bool
   default     = false
 }

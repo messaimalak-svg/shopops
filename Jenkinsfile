@@ -1,16 +1,16 @@
-
 pipeline {
     agent any
 
     environment {
         AWS_REGION = 'us-east-1'
-        ECR_REPOSITORY = 'retail-ui'
-        EKS_CLUSTER = 'eks-shopops'
+        ECR_REPOSITORY = 'shopops-ui'
+        EKS_CLUSTER = 'retail-store'
         K8S_NAMESPACE = 'retail'
 
-        // A confirmer avec le membre qui configure Kubernetes
-        K8S_DEPLOYMENT = 'REPLACE_DEPLOYMENT'
-        K8S_CONTAINER = 'REPLACE_CONTAINER'
+        K8S_DEPLOYMENT = 'ui'
+        K8S_CONTAINER = 'ui'
+
+        TMPDIR = '/var/lib/jenkins/tmp'
     }
 
     stages {
@@ -49,10 +49,14 @@ pipeline {
         stage('Security Scan - Trivy') {
             steps {
                 sh '''
-                    TMPDIR=/var/lib/jenkins/tmp trivy image \
-                    --severity HIGH,CRITICAL \
-                    --exit-code 1 \
-                    "$IMAGE_URI"
+                    mkdir -p "$TMPDIR"
+                    chmod 700 "$TMPDIR"
+
+                    trivy image \
+                        --cache-dir /var/lib/jenkins/trivy-cache \
+                        --severity HIGH,CRITICAL \
+                        --exit-code 1 \
+                        "$IMAGE_URI"
                 '''
             }
         }
@@ -64,25 +68,6 @@ pipeline {
                     docker login --username AWS --password-stdin "$ECR_REGISTRY"
 
                     docker push "$IMAGE_URI"
-                '''
-            }
-        }
-
-        stage('Deploy to Amazon EKS') {
-            steps {
-                sh '''
-                    aws eks update-kubeconfig \
-                    --region "$AWS_REGION" \
-                    --name "$EKS_CLUSTER"
-
-                    kubectl set image \
-                    deployment/"$K8S_DEPLOYMENT" \
-                    "$K8S_CONTAINER"="$IMAGE_URI" \
-                    --namespace "$K8S_NAMESPACE"
-
-                    kubectl rollout status \
-                    deployment/"$K8S_DEPLOYMENT" \
-                    --namespace "$K8S_NAMESPACE"
                 '''
             }
         }

@@ -1,4 +1,5 @@
 module "catalog_rds" {
+  count   = var.enable_managed_services ? 1 : 0
   source  = "terraform-aws-modules/rds-aurora/aws"
   version = "7.7.1"
 
@@ -17,7 +18,7 @@ module "catalog_rds" {
 
   allowed_security_groups = concat(var.allowed_security_group_ids, [var.catalog_security_group_id])
 
-  master_password        = random_string.catalog_db_master.result
+  master_password        = random_string.catalog_db_master[0].result
   create_random_password = false
   database_name          = "catalog"
   storage_encrypted      = true
@@ -36,6 +37,7 @@ module "catalog_rds" {
 }
 
 resource "random_string" "catalog_db_master" {
+  count   = var.enable_managed_services ? 1 : 0
   length  = 10
   special = false
 }

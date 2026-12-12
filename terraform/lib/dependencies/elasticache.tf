@@ -1,4 +1,5 @@
 module "checkout_elasticache_redis" {
+  count   = var.enable_managed_services ? 1 : 0
   source  = "cloudposse/elasticache-redis/aws"
   version = "0.53.0"
 
