@@ -1,4 +1,4 @@
-
+```groovy
 pipeline {
     agent any
 
@@ -10,6 +10,8 @@ pipeline {
 
         K8S_DEPLOYMENT = 'ui'
         K8S_CONTAINER = 'ui'
+
+        TMPDIR = '/var/lib/jenkins/tmp'
     }
 
     stages {
@@ -46,15 +48,18 @@ pipeline {
         }
 
         stage('Security Scan - Trivy') {
-    steps {
-        withEnv(['TMPDIR=/var/lib/jenkins/tmp']) {
-            sh '''
-                mkdir -p "$TMPDIR"
-                trivy image --severity HIGH,CRITICAL --exit-code 1 ${ECR_REGISTRY}/shopops-ui:${IMAGE_TAG}
-            '''
-        }
-    }
-}
+            steps {
+                sh '''
+                    mkdir -p "$TMPDIR"
+                    chmod 700 "$TMPDIR"
+
+                    trivy image \
+                        --cache-dir /var/lib/jenkins/trivy-cache \
+                        --severity HIGH,CRITICAL \
+                        --exit-code 1 \
+                        "$IMAGE_URI"
+                '''
+            }
         }
 
         stage('Push to Amazon ECR') {
@@ -72,17 +77,17 @@ pipeline {
             steps {
                 sh '''
                     aws eks update-kubeconfig \
-                    --region "$AWS_REGION" \
-                    --name "$EKS_CLUSTER"
+                        --region "$AWS_REGION" \
+                        --name "$EKS_CLUSTER"
 
                     kubectl set image \
-                    deployment/"$K8S_DEPLOYMENT" \
-                    "$K8S_CONTAINER"="$IMAGE_URI" \
-                    --namespace "$K8S_NAMESPACE"
+                        deployment/"$K8S_DEPLOYMENT" \
+                        "$K8S_CONTAINER"="$IMAGE_URI" \
+                        --namespace "$K8S_NAMESPACE"
 
                     kubectl rollout status \
-                    deployment/"$K8S_DEPLOYMENT" \
-                    --namespace "$K8S_NAMESPACE"
+                        deployment/"$K8S_DEPLOYMENT" \
+                        --namespace "$K8S_NAMESPACE"
                 '''
             }
         }
@@ -98,3 +103,4 @@ pipeline {
         }
     }
 }
+```
