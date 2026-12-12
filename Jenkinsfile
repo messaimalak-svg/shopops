@@ -46,14 +46,15 @@ pipeline {
         }
 
         stage('Security Scan - Trivy') {
-            steps {
-                sh '''
-                    trivy image \
-                    --severity HIGH,CRITICAL \
-                    --exit-code 1 \
-                    "$IMAGE_URI"
-                '''
-            }
+    steps {
+        withEnv(['TMPDIR=/var/lib/jenkins/tmp']) {
+            sh '''
+                mkdir -p "$TMPDIR"
+                trivy image --severity HIGH,CRITICAL --exit-code 1 ${ECR_REGISTRY}/shopops-ui:${IMAGE_TAG}
+            '''
+        }
+    }
+}
         }
 
         stage('Push to Amazon ECR') {
