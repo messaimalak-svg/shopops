@@ -10,6 +10,39 @@ resource "kubernetes_namespace_v1" "retail" {
   }
 }
 
+resource "kubernetes_role_v1" "jenkins_ui_deployer" {
+  metadata {
+    name      = "jenkins-ui-deployer"
+    namespace = kubernetes_namespace_v1.retail.metadata[0].name
+  }
+
+  rule {
+    api_groups     = ["apps"]
+    resources      = ["deployments"]
+    resource_names = ["ui"]
+    verbs          = ["get", "patch", "watch"]
+  }
+}
+
+resource "kubernetes_role_binding_v1" "jenkins_ui_deployer" {
+  metadata {
+    name      = "jenkins-ui-deployer"
+    namespace = kubernetes_namespace_v1.retail.metadata[0].name
+  }
+
+  role_ref {
+    api_group = "rbac.authorization.k8s.io"
+    kind      = "Role"
+    name      = kubernetes_role_v1.jenkins_ui_deployer.metadata[0].name
+  }
+
+  subject {
+    kind      = "User"
+    name      = "system:node:${module.jenkins.jenkins_private_dns}"
+    api_group = "rbac.authorization.k8s.io"
+  }
+}
+
 resource "random_password" "catalog_db" {
   length  = 24
   special = false
