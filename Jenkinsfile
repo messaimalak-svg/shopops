@@ -48,7 +48,10 @@ pipeline {
         stage('Security Scan - Trivy') {
             steps {
                 sh '''
-                    trivy image \
+                    TRIVY_TMPDIR="$(mktemp -d "$WORKSPACE/.trivy-tmp.XXXXXX")"
+                    trap 'rm -rf "$TRIVY_TMPDIR"' EXIT
+
+                    TMPDIR="$TRIVY_TMPDIR" trivy image \
                     --severity HIGH,CRITICAL \
                     --exit-code 1 \
                     "$IMAGE_URI"
