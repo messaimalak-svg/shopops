@@ -1,15 +1,22 @@
 
+data "aws_iam_role" "lab_role" {
+  name = "LabRole"
+}
+
 module "eks_cluster" {
-  source = "./eks_module"
+  source  = "terraform-aws-modules/eks/aws"
+  version = "~> 18.31.0"
 
-
+  providers = {
+    kubernetes = kubernetes.cluster
+  }
 
   cluster_name           = var.environment_name
   cluster_version        = var.cluster_version
   enable_irsa            = false
   create_iam_role        = false
-  iam_role_arn           = "arn:aws:iam::877534380276:role/LabRole"
-  kms_key_administrators = ["arn:aws:iam::877534380276:role/LabRole"]
+  iam_role_arn           = data.aws_iam_role.lab_role.arn
+  kms_key_administrators = [data.aws_iam_role.lab_role.arn]
 
   cluster_endpoint_public_access = true
 
@@ -40,11 +47,11 @@ module "eks_cluster" {
     shopops_workers = {
       name            = "shopops-workers"
       create_iam_role = false
-      iam_role_arn    = "arn:aws:iam::877534380276:role/LabRole"
+      iam_role_arn    = data.aws_iam_role.lab_role.arn
       instance_types  = ["t3.medium"]
 
-      min_size     = 2
-      max_size     = 2
+      min_size     = 1
+      max_size     = 3
       desired_size = 2
 
       subnet_ids = var.subnet_ids

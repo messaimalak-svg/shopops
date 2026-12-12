@@ -3,7 +3,7 @@ module "dynamodb_carts" {
   source  = "terraform-aws-modules/dynamodb-table/aws"
   version = "3.3.0"
 
-  name         = "${var.environment_name}-carts"
+  name         = "shopops-carts"
   hash_key     = "id"
   billing_mode = "PAY_PER_REQUEST"
 

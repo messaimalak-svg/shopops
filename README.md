@@ -34,6 +34,70 @@ See the [features documentation](./docs/features.md) for more information.
 
 ![Screenshot](/docs/images/screenshot.png)
 
+## ShopOps AWS Learner Lab deployment
+
+This fork includes a learner-lab adaptation for deploying the retail store on Amazon EKS.
+
+### Requirements
+
+- AWS Academy Learner Lab access
+- An AWS session with the `LabRole` IAM role
+- Terraform, AWS CLI, kubectl, Helm, Docker, and Trivy
+
+### Initialize the Learner Lab
+
+```shell
+aws sts get-caller-identity
+aws iam get-role --role-name LabRole
+./scripts/setup-lab.sh
+```
+
+Before provisioning, restrict Jenkins access to your current public IP. Keep this value in your terminal environment; do not commit it:
+
+```powershell
+$env:TF_VAR_jenkins_allowed_cidr = "YOUR_PUBLIC_IP/32"
+```
+
+Create the remote-state backend with the bucket printed by `setup-lab.sh`, then deploy:
+
+```shell
+cd terraform/eks/default
+terraform init -reconfigure \
+  -backend-config="bucket=shopops-terraform-state-<ACCOUNT_ID>" \
+  -backend-config="key=shopops/terraform.tfstate" \
+  -backend-config="region=us-east-1" \
+  -backend-config="encrypt=true" \
+  -backend-config="use_lockfile=true"
+terraform plan
+terraform apply
+terraform output -raw configure_kubectl
+kubectl get nodes
+kubectl get pods -n retail
+kubectl get svc -n retail
+```
+
+The deployment uses:
+
+- EKS 1.36 with two managed `t3.medium` nodes
+- Public subnets and no NAT gateway
+- `LabRole` for the cluster, nodes, Jenkins, Lambda, and AWS operations
+- DynamoDB tables `shopops-carts` and `shopops-incidents`
+- ECR repositories named `retail-ui`, `retail-cart`, `retail-catalog`, `retail-checkout`, and `retail-orders`
+- Prometheus and Grafana in `monitoring`, with gp3 persistent storage
+- Metrics Server for UI HPA CPU metrics
+- A CloudWatch CPU alarm, SNS topic, Python Lambda, DynamoDB incidents, and S3 incident reports
+- UI HPA scaling from 2 to 5 replicas
+
+The Jenkins pipeline in `Jenkinsfile` builds only `src/ui`, scans it with Trivy, pushes to ECR, and performs an EKS rolling rollout.
+
+If your public IP changes, update the environment variable and apply the Terraform change again.
+
+Before ending a Learner Lab session, run:
+
+```shell
+./scripts/cleanup.sh
+```
+
 ## Application Architecture
 
 The application has been deliberately over-engineered to generate multiple de-coupled components. These components generally have different infrastructure dependencies, and may support multiple "backends" (example: Carts service supports MongoDB or DynamoDB).

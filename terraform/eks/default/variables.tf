@@ -1,7 +1,24 @@
 variable "environment_name" {
   description = "Name of the environment"
   type        = string
-  default     = "retail-store"
+  default     = "eks-shopops"
+}
+
+variable "jenkins_allowed_cidr" {
+  description = "Public IPv4 CIDR allowed to access Jenkins; pass it via TF_VAR_jenkins_allowed_cidr"
+  type        = string
+}
+
+variable "jenkins_ssh_allowed_cidr" {
+  description = "Optional temporary public IPv4 CIDR allowed to SSH to Jenkins"
+  type        = string
+  default     = null
+}
+
+variable "jenkins_password_recovery_enabled" {
+  description = "Temporarily print Jenkins' initial admin password to the EC2 console during recovery"
+  type        = bool
+  default     = false
 }
 
 variable "istio_enabled" {

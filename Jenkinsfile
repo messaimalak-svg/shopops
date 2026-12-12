@@ -4,8 +4,8 @@ pipeline {
 
     environment {
         AWS_REGION = 'us-east-1'
-        ECR_REPOSITORY = 'shopops-ui'
-        EKS_CLUSTER = 'retail-store'
+        ECR_REPOSITORY = 'retail-ui'
+        EKS_CLUSTER = 'eks-shopops'
         K8S_NAMESPACE = 'retail'
 
         K8S_DEPLOYMENT = 'ui'

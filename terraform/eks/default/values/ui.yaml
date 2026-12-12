@@ -11,6 +11,12 @@ app:
   search:
     enabled: ${search_enabled}
 
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
+
 %{ if opentelemetry_enabled }
 opentelemetry:
   enabled: true

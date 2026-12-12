@@ -1,7 +1,11 @@
+data "aws_iam_role" "lab_role" {
+  name = "LabRole"
+}
+
 module "monitoring" {
   source = "../../lib/monitoring"
 
-  lambda_role_arn = "arn:aws:iam::877534380276:role/LabRole"
+  lambda_role_arn = data.aws_iam_role.lab_role.arn
 
   incidents_table_name = module.dependencies.incidents_dynamodb_table_name
   reports_bucket_name  = module.incident_reports.bucket_name
@@ -12,6 +16,18 @@ resource "kubernetes_namespace_v1" "monitoring" {
   metadata {
     name = "monitoring"
   }
+
+  depends_on = [
+    module.retail_app_eks
+  ]
+}
+
+resource "helm_release" "metrics_server" {
+  name       = "metrics-server"
+  repository = "https://kubernetes-sigs.github.io/metrics-server/"
+  chart      = "metrics-server"
+  version    = "3.14.0"
+  namespace  = "kube-system"
 
   depends_on = [
     module.retail_app_eks

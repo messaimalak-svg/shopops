@@ -7,7 +7,7 @@ resource "aws_ecr_repository" "services" {
     "ui"
   ])
 
-  name                 = "shopops-${each.key}"
+  name                 = "retail-${each.key}"
   image_tag_mutability = "MUTABLE"
 
   image_scanning_configuration {

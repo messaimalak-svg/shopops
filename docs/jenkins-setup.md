@@ -8,7 +8,7 @@ Une instance Amazon EC2 a été créée pour héberger le serveur Jenkins.
 |---|---|
 | Instance name | shopops-jenkins |
 | Instance type | t3.small |
-| Operating system | Ubuntu Server |
+| Operating system | Amazon Linux 2023 |
 | AWS Region | us-east-1 |
 | IAM Role | LabRole |
 
