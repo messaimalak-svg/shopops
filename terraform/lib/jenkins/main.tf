@@ -85,7 +85,7 @@ resource "aws_instance" "jenkins" {
     # Java et outils de base
     dnf update -y
     dnf clean all
-    dnf install -y java-21-amazon-corretto wget unzip docker
+    dnf install -y java-21-amazon-corretto wget unzip docker git
 
     # Jenkins
     wget -O /etc/yum.repos.d/jenkins.repo \
@@ -156,6 +156,7 @@ resource "aws_instance" "jenkins" {
     # Vérification des installations dans les logs
     java -version
     docker --version
+    git --version
     trivy --version
     kubectl version --client
     aws --version
