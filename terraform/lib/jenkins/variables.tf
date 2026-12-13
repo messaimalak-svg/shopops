@@ -13,6 +13,11 @@ variable "allowed_cidr" {
   type        = string
 }
 
+variable "github_webhook_cidrs" {
+  description = "GitHub-published IPv4 source CIDRs allowed to deliver repository webhooks"
+  type        = list(string)
+}
+
 variable "ssh_allowed_cidr" {
   description = "Optional public IPv4 CIDR for temporary Jenkins SSH access"
   type        = string

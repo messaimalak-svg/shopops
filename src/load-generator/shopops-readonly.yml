@@ -1,0 +1,17 @@
+config:
+  target: "http://ui.retail.svc:80"
+  phases:
+    - duration: 120
+      arrivalRate: 10
+      rampTo: 60
+      name: "Read-only storefront ramp"
+
+scenarios:
+  - name: "Browse storefront without changing data"
+    flow:
+      - get:
+          url: "/"
+      - get:
+          url: "/catalog"
+      - get:
+          url: "/topology"

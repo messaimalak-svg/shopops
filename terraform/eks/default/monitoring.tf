@@ -61,6 +61,30 @@ resource "helm_release" "kube_prometheus_stack" {
         }
       }
 
+      additionalPrometheusRulesMap = {
+        "shopops-crashloopbackoff" = {
+          groups = [
+            {
+              name = "shopops.workload-health"
+              rules = [
+                {
+                  alert = "ShopOpsCrashLoopBackOff"
+                  expr  = "kube_pod_container_status_waiting_reason{reason=\"CrashLoopBackOff\"} == 1"
+                  "for" = "5m"
+                  labels = {
+                    severity = "warning"
+                  }
+                  annotations = {
+                    summary     = "Container is repeatedly restarting"
+                    description = "Container {{ $labels.container }} in pod {{ $labels.namespace }}/{{ $labels.pod }} has been in CrashLoopBackOff for at least 5 minutes."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+
       grafana = {
         persistence = {
           enabled          = true
@@ -68,11 +92,38 @@ resource "helm_release" "kube_prometheus_stack" {
           accessModes      = ["ReadWriteOnce"]
           size             = "5Gi"
         }
+
+        sidecar = {
+          dashboards = {
+            enabled         = true
+            label           = "grafana_dashboard"
+            labelValue      = "1"
+            searchNamespace = "ALL"
+          }
+        }
       }
     })
   ]
 
   depends_on = [
     kubernetes_storage_class_v1.gp3
+  ]
+}
+
+resource "kubernetes_config_map_v1" "shopops_grafana_dashboard" {
+  metadata {
+    name      = "shopops-overview-dashboard"
+    namespace = kubernetes_namespace_v1.monitoring.metadata[0].name
+    labels = {
+      grafana_dashboard = "1"
+    }
+  }
+
+  data = {
+    "shopops-overview.json" = file("${path.module}/values/shopops-overview.json")
+  }
+
+  depends_on = [
+    helm_release.kube_prometheus_stack
   ]
 }

@@ -32,6 +32,18 @@ resource "aws_security_group" "jenkins" {
   }
 
   dynamic "ingress" {
+    for_each = var.github_webhook_cidrs
+
+    content {
+      description = "GitHub webhook delivery"
+      from_port   = 8080
+      to_port     = 8080
+      protocol    = "tcp"
+      cidr_blocks = [ingress.value]
+    }
+  }
+
+  dynamic "ingress" {
     for_each = var.ssh_allowed_cidr == null ? [] : [var.ssh_allowed_cidr]
 
     content {

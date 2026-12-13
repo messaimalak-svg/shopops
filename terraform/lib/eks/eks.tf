@@ -56,6 +56,9 @@ module "eks_cluster" {
 
       subnet_ids = var.subnet_ids
 
+      # Make the feature gate available to nodeadm-config before cloud-init runs.
+      user_data_template_path = "${path.module}/nodeadm_user_data.tpl"
+
       force_update_version = true
     }
   }

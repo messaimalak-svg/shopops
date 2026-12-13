@@ -10,6 +10,26 @@ resource "kubernetes_namespace_v1" "retail" {
   }
 }
 
+resource "kubernetes_config_map_v1_data" "aws_auth_node_identity" {
+  force = true
+
+  metadata {
+    name      = "aws-auth"
+    namespace = "kube-system"
+  }
+
+  data = {
+    # SessionName is the EC2 instance ID and matches nodeadm's node name.
+    mapRoles = yamlencode([
+      {
+        rolearn  = data.aws_iam_role.lab_role.arn
+        username = "system:node:{{SessionName}}"
+        groups   = ["system:bootstrappers", "system:nodes"]
+      }
+    ])
+  }
+}
+
 resource "kubernetes_role_v1" "jenkins_ui_deployer" {
   metadata {
     name      = "jenkins-ui-deployer"
@@ -38,7 +58,7 @@ resource "kubernetes_role_binding_v1" "jenkins_ui_deployer" {
 
   subject {
     kind      = "User"
-    name      = "system:node:${module.jenkins.jenkins_private_dns}"
+    name      = "system:node:${module.jenkins.jenkins_instance_id}"
     api_group = "rbac.authorization.k8s.io"
   }
 }

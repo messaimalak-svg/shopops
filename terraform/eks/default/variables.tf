@@ -9,6 +9,20 @@ variable "jenkins_allowed_cidr" {
   type        = string
 }
 
+variable "jenkins_github_webhook_cidrs" {
+  description = "GitHub-published IPv4 source CIDRs allowed to deliver repository webhooks to Jenkins"
+  type        = list(string)
+  default = [
+    "9.234.106.48/28",
+    "9.234.98.160/28",
+    "9.234.98.176/28",
+    "192.30.252.0/22",
+    "185.199.108.0/22",
+    "140.82.112.0/20",
+    "143.55.64.0/20",
+  ]
+}
+
 variable "jenkins_ssh_allowed_cidr" {
   description = "Optional temporary public IPv4 CIDR allowed to SSH to Jenkins"
   type        = string

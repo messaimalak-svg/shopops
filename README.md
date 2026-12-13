@@ -50,6 +50,7 @@ This fork includes a learner-lab adaptation for deploying the retail store on Am
 aws sts get-caller-identity
 aws iam get-role --role-name LabRole
 ./scripts/setup-lab.sh
+bash ./scripts/create-budget.sh
 ```
 
 Before provisioning, restrict Jenkins access to your current public IP. Keep this value in your terminal environment; do not commit it:
@@ -57,6 +58,8 @@ Before provisioning, restrict Jenkins access to your current public IP. Keep thi
 ```powershell
 $env:TF_VAR_jenkins_allowed_cidr = "YOUR_PUBLIC_IP/32"
 ```
+
+Jenkins also allows the IPv4 ranges published by GitHub for webhook delivery. Refresh `jenkins_github_webhook_cidrs` in `terraform/eks/default/variables.tf` from `https://api.github.com/meta` if GitHub changes its `hooks` ranges.
 
 Create the remote-state backend with the bucket printed by `setup-lab.sh`, then deploy:
 
@@ -88,6 +91,38 @@ The deployment uses:
 - A CloudWatch CPU alarm, SNS topic, Python Lambda, DynamoDB incidents, and S3 incident reports
 - UI HPA scaling from 2 to 5 replicas
 
+The setup uses S3 versioning and Terraform's native S3 lock file (`use_lockfile=true`); a separate DynamoDB state-lock table is not required. The monthly USD 10 AWS Budget tracks cost but does not stop spending or send notifications until a subscriber is configured. AWS Budgets permissions can be restricted in learner accounts; the budget script reports any failure.
+
+Run a bounded, read-only HPA load test from the cluster:
+
+```shell
+kubectl create configmap shopops-load-test -n retail \
+  --from-file=scenario.yml=src/load-generator/shopops-readonly.yml \
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f src/load-generator/kubernetes-job.yaml
+kubectl get hpa -n retail
+kubectl logs -n retail job/shopops-readonly-load --follow
+kubectl get hpa -n retail
+kubectl delete job shopops-readonly-load -n retail
+kubectl delete configmap shopops-load-test -n retail
+```
+
+Run `kubectl get hpa -n retail --watch` in a second terminal while the Job runs. The scenario only browses the storefront, catalog, and topology endpoints; it does not add carts or submit orders. The Job is also removed automatically ten minutes after it completes.
+
+## Monitoring and Recovery
+
+- Prometheus raises `ShopOpsCrashLoopBackOff` when a container remains in `CrashLoopBackOff` for five minutes.
+- Grafana provisions the **ShopOps Cluster Health** dashboard with node CPU and memory, pod restarts, CrashLoopBackOff containers, and UI HPA replicas.
+- Open Grafana locally with:
+
+  ```shell
+  kubectl -n monitoring port-forward svc/kube-prometheus-stack-grafana 3000:80
+  ```
+
+  Then visit `http://localhost:3000`. The dashboard JSON is in `terraform/eks/default/values/shopops-overview.json`.
+- Jenkins automatically rolls back the UI deployment if its rollout does not become healthy within three minutes.
+- See [POST_MORTEM.md](./POST_MORTEM.md) for the documented EKS worker recovery.
+
 The Jenkins pipeline in `Jenkinsfile` builds only `src/ui`, scans it with Trivy, pushes to ECR, and performs an EKS rolling rollout.
 
 If your public IP changes, update the environment variable and apply the Terraform change again.
@@ -97,6 +132,8 @@ Before ending a Learner Lab session, run:
 ```shell
 ./scripts/cleanup.sh
 ```
+
+This cleanup command destroys the Terraform-managed AWS stack and deletes Kubernetes persistent volume claims. Export any data you need before running it.
 
 ## Application Architecture
 

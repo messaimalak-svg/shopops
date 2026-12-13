@@ -82,9 +82,21 @@ pipeline {
                     "$K8S_CONTAINER"="$IMAGE_URI" \
                     --namespace "$K8S_NAMESPACE"
 
-                    kubectl rollout status \
+                    if ! kubectl rollout status \
                     deployment/"$K8S_DEPLOYMENT" \
-                    --namespace "$K8S_NAMESPACE"
+                    --namespace "$K8S_NAMESPACE" \
+                    --timeout=180s; then
+                        echo 'UI rollout failed; restoring the previous deployment revision.'
+                        kubectl rollout undo \
+                        deployment/"$K8S_DEPLOYMENT" \
+                        --namespace "$K8S_NAMESPACE" || exit 1
+
+                        kubectl rollout status \
+                        deployment/"$K8S_DEPLOYMENT" \
+                        --namespace "$K8S_NAMESPACE" \
+                        --timeout=180s || exit 1
+                        exit 1
+                    fi
                 '''
             }
         }
